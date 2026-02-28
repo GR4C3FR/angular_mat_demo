@@ -1,0 +1,106 @@
+<div class="register-wrapper">
+    <div class="form-container">
+        <form [formGroup]="formdata" (ngSubmit)="onClickSubmit(formdata.value)">
+        <mat-form-field appearance="fill">
+            <mat-label>Username</mat-label>
+            <input matInput placeholder="Enter Text" formControlName="userName">
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+            <mat-label>Email</mat-label>
+            <input matInput type="email" placeholder="Enter Email" formControlName="email">
+            @if (formdata.controls['email'].invalid && formdata.controls['email'].touched) {
+                <mat-error>
+                    Email is required and must be valid email.
+                </mat-error>
+            }
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+            <mat-label>Password</mat-label>
+            <input matInput type="password" placeholder="Enter Password" formControlName="password">
+            @if (formdata.controls['password'].invalid && formdata.controls['password'].touched) {
+                <mat-error>
+                    Password is required and must be at least 8 characters long.
+                </mat-error>
+            }
+        </mat-form-field>
+
+        <div class="radio-group">
+            <label class="radio-label">Gender</label>
+            <mat-radio-group formControlName="gender" class="gender-radio-group">
+                <mat-radio-button value="male">Male</mat-radio-button>
+                <mat-radio-button value="female">Female</mat-radio-button>
+                <mat-radio-button value="other">Other</mat-radio-button>
+            </mat-radio-group>
+        </div>
+
+        <mat-form-field appearance="fill">
+            <mat-label>Address</mat-label>
+            <input matInput placeholder="Enter Address" formControlName="address">
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+            <mat-label>Birth Date</mat-label>
+            <input matInput [matDatepicker]="picker" placeholder="Select a date" formControlName="birthDate">
+            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+            @if (formdata.get('birthDate')?.hasError('required')) {
+                <mat-error>
+                    Birth Date is required.
+                </mat-error>
+            }
+        </mat-form-field>
+
+        <div class="slider-group">
+            <label class="slider-label">
+                Angular Skill Level: {{ formdata.get('angularSkillLevel')?.value }}
+            </label>
+            <mat-slider [min]="minSkillLevel" [max]="maxSkillLevel"[step]="1" [discrete]="true">
+                <input matSliderThumb formControlName="angularSkillLevel">
+            </mat-slider>
+        </div>
+
+        <button mat-raised-button color="primary" type="submit" [disabled]="!formdata.valid">
+            Click Here
+        </button>
+        <button mat-stroked-button type="button" (click)="openClearDialog()">
+            Clear Form
+        </button>
+    
+        <!-- submitted details are shown in the mat-card to the right -->
+        </form>
+    </div>
+
+    <div class="card-container">
+        <mat-card *ngIf="submitted" class="submitted-card">
+            <mat-card-title>Submitted Details</mat-card-title>
+            <mat-card-subtitle>
+                <mat-button-toggle-group name="cardAlign" [(ngModel)]="alignment" class="card-toggle" aria-label="Align details">
+                    <mat-button-toggle value="left">Left</mat-button-toggle>
+                    <mat-button-toggle value="center">Center</mat-button-toggle>
+                    <mat-button-toggle value="right">Right</mat-button-toggle>
+                </mat-button-toggle-group>
+            </mat-card-subtitle>
+            <mat-card-content [style.text-align]="alignment">
+                <p><strong>Username:</strong> {{ userName }}</p>
+                <p><strong>Email:</strong> {{ email }}</p>
+                <p><strong>Password:</strong> {{ password }}</p>
+                <p><strong>Gender:</strong> {{ gender }}</p>
+                <p><strong>Address:</strong> {{ address }}</p>
+                <p><strong>Birth Date:</strong> {{ birthDate | date:'shortDate' }}</p>
+                <p><strong>Angular Skill Level:</strong> {{ angularSkillLevel }}</p>
+            </mat-card-content>
+        </mat-card>
+    </div>
+
+</div>
+
+<ng-template #clearDialog>
+    <h2 mat-dialog-title>Clear form?</h2>
+    <mat-dialog-content>Are you sure you want to clear all fields? This cannot be undone.</mat-dialog-content>
+    <mat-dialog-actions align="end">
+        <button mat-button mat-dialog-close>Cancel</button>
+        <button mat-button color="warn" [mat-dialog-close]="'confirm'">Clear</button>
+    </mat-dialog-actions>
+</ng-template>
